@@ -1,4 +1,4 @@
-import*as X from'./logic.js?v=5';
+import*as X from'./logic.js?v=6';
 const{NEW,OUT,STATES,SRC,CORE,CONS,PROS,FLOOR,AC,TOG,DEF,PARTS,cnt,num,live}=X;
 const API='https://rhkbfmmnbvqhpgmponuc.supabase.co/functions/v1/api/',KEY='rh-session',TASK='https://claude.ai/code/routines';
 const $=i=>document.getElementById(i),view=$('view'),sheet=$('sheet'),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

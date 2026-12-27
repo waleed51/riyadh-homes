@@ -49,7 +49,7 @@ export function facts(l){const d=l.d,o=[],add=(k,t,st,v,q)=>o.push({k,t,st,v,q})
 export function questions(l){const f=facts(l),q=f.filter(x=>x.st==='ask'||(x.k==='floor'&&(x.v||'').includes('غير مذكور'))).map(x=>x.q),cov=/دور|مصعد|عوائل|صالة|موقف|مستقل|صور|مكيف|تكييف|الدفع|حمّام/;
   for(const a of l.d.ask||[])if(!cov.test(a))q.push(a);if(l.d.area>250&&!l.mark?.fix?.area)q.push('مساحة الشقة نفسها كام متر؟');if(l.d.fees==null&&!/رسوم|سعي|تأمين/.test((l.d.adv||[]).join(' ')+(l.d.notes||[]).join(' ')))q.push('فيه رسوم أو سعي أو تأمين فوق الإيجار؟');return[...new Set(q)]}
 
-export function warnings(l,mk){const d=l.d,w=[],m=market(l,mk),e=d.licence?.exp,months=d.added?Math.floor((Date.now()-new Date(d.added))/2.63e9):0;
+export function warnings(l,mk){const d=l.d,w=[],m=market(l,mk),e=d.licence?.exp,months=d.added?Math.round(Math.floor((Date.now()-new Date(d.added+'T00:00+03:00'))/864e5)/30):0;
   if(/عز/.test(d.category||''))w.push('مكتوب إنها للعزاب.');if(e&&new Date(e)<new Date)w.push('ترخيص الإعلان منتهي.');
   if(d.floorClass==='third')w.push('دور عالي من غير مصعد مؤكد.');if(d.floorClass==='ground')w.push('دور أرضي.');if(d.floorClass==='basement')w.push('بدروم.');if(d.living===0)w.push('من غير صالة.');
   if(!l.photos.length)w.push(l.adPhotos?'الصور لسه ما نزلتش.':'الإعلان نفسه من غير صور.');else if(l.photos.length===1)w.push('صورة واحدة بس، وغالبًا مش كفاية تحكم.');
