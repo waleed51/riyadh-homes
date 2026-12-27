@@ -1,21 +1,27 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://rhkbfmmnbvqhpgmponuc.supabase.co; connect-src 'self' https://rhkbfmmnbvqhpgmponuc.supabase.co; form-action 'self'; base-uri 'none'">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b4ea2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https://rhkbfmmnbvqhpgmponuc.supabase.co https://tile.openstreetmap.org; connect-src 'self' https://rhkbfmmnbvqhpgmponuc.supabase.co; form-action 'self'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1e2a5a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="شقق الرياض">
 <title>شقق الرياض</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4ea2'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.css?v=4"><link rel="stylesheet" href="vendor/photoswipe.css"></head><body>
-<div id="gate" hidden><form id="login" class="gatebox"><h1>شقق الرياض</h1><p>لوحة خاصة. ادخل باسم المستخدم وكلمة المرور.</p>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=5"><link rel="stylesheet" href="vendor/photoswipe.css"></head><body>
+<div id="gate" hidden><form id="login" class="gatebox"><h1>شقق الرياض</h1><p>لوحتك الخاصة. ادخل باسم المستخدم وكلمة المرور.</p>
 <label for="u">اسم المستخدم</label><input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required>
-<label for="p">كلمة المرور</label><div class="pw"><input id="p" name="password" type="password" autocomplete="current-password" dir="ltr" required><button type="button" id="eye" aria-pressed="false">إظهار</button></div>
-<p id="err" role="alert"></p><button class="main" id="go">دخول</button></form></div>
-<div id="app" hidden><header class="top"><div class="w"><strong>شقق الرياض</strong>
-<nav aria-label="الأقسام"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>الرئيسية</a><a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>المقارنة</a><a href="#archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></svg>الأرشيف</a><a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6.2L4 8M4 4v4h4"/></svg>السجل</a></nav>
-<button class="run" data-act="run">شغّل البحث</button><button id="out">خروج</button></div></header>
-<div id="job" class="job" role="status" hidden></div>
-<main id="view" tabindex="-1"></main><footer class="w" id="foot">الصور والبيانات من الإعلانات الأصلية وللاستخدام الشخصي. عاين الشقة وتأكد من الترخيص قبل دفع أي مبلغ.</footer></div>
-<dialog id="sheet" aria-labelledby="sheet-t"></dialog>
+<label for="p">كلمة المرور</label><div class="pw"><input id="p" name="password" type="password" autocomplete="current-password" dir="ltr" required><button type="button" id="eye" class="btn" aria-pressed="false">إظهار</button></div>
+<p id="err" role="alert"></p><button class="btn pri" id="go">دخول</button></form></div>
+<div id="app" hidden>
+<header id="top"></header><div id="job" role="status" hidden></div>
+<main id="view" tabindex="-1"></main>
+<nav id="nav" aria-label="الأقسام">
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>الشقق</a>
+<a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>الخريطة</a>
+<a href="#lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>قوائمي</a>
+<a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg>المقارنة</a>
+<a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6.2L4 8M4 4v4h4"/></svg>السجل</a></nav></div>
+<dialog id="sheet" aria-labelledby="st"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<p id="wait" class="wait" role="status">جارٍ التحميل…</p><noscript>الصفحة تحتاج تفعيل JavaScript.</noscript>
-<script type="module" src="app.js?v=4"></script></body></html>
+<p id="wait" role="status">بنحمّل الشقق…</p><noscript>الصفحة محتاجة JavaScript.</noscript>
+<script type="module" src="main.js?v=5"></script></body></html>
