@@ -1,10 +1,11 @@
-# riyadh-homes
+# شقق الرياض
 
-Private single-user dashboard for a rental search. This repository holds only the page shell: no listings, no photos, no credentials.
+Private single-user dashboard for family rentals in Riyadh. This repo holds only the page code; listings, photos and notes live in a private Supabase project and are served after login.
 
-- **Front end:** static files on GitHub Pages. No build step.
-- **Data, photos, login:** Supabase project `rhkbfmmnbvqhpgmponuc`. Tables have row level security on with no policies, so only the server functions can read them.
-- **Login:** Edge Function `api` checks the `DASH_USERNAME` and `DASH_PASSWORD` secrets. Password must be 10+ characters. Changing it signs every device out.
-- **Daily merge:** SQL function `public.ingest(jsonb)`. New id is inserted; a known id is written only when price, ad licence, FAL number, status or stage changes, and each change is kept in `listing_history`.
-- **Own domain:** set the `ALLOWED_ORIGIN` secret to the new origin.
-- **Vendor:** PhotoSwipe 5.4.4 (MIT), Alexandria and IBM Plex Sans Arabic (OFL).
+- `index.html`, `app.js`, `app.css`: static site on GitHub Pages, no build step.
+- `geo.json`: centre points of Riyadh districts, from [homaily/Saudi-Arabia-Regions-Cities-and-Districts](https://github.com/homaily/Saudi-Arabia-Regions-Cities-and-Districts).
+- Supabase Edge Function `api`: login, data, marks and user reports, saved searches, run requests, adding an ad by link.
+- Supabase Edge Function `photos`: copies the photos of a saved ad, named after the source file.
+- Database: `job_start()` tells the hourly task what to read, `ingest()` saves without duplicates and keeps history.
+
+Secrets (Supabase > Edge Functions > Secrets): `DASH_USERNAME`, `DASH_PASSWORD` (10+ characters), and optionally `JOB_FIRE_TOKEN` so the run button starts the search at once.
