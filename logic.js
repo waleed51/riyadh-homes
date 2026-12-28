@@ -6,7 +6,7 @@ export const CONS=['تشطيب قديم','تكييف شباك','مكيفات ق�
 export const PROS=['تشطيب جديد','تكييف سبليت','تقسيم ممتاز','مساحة واسعة','صالة واسعة','مطبخ كويس','إضاءة كويسة','هادية','موقع ممتاز','موقف متاح','سعرها كويس','المعلن متعاون'];
 export const FLOOR={lift:'دور علوي بمصعد',first:'الدور الأول',second:'الدور الثاني بدون مصعد',third:'الثالث فأعلى بدون مصعد',ground:'أرضي',basement:'بدروم'},AC={split:'سبليت',window:'شباك',central:'مركزي'};
 export const TOG=[['families','للعوائل مؤكد'],['living','فيها صالة'],['noGround','بدون أرضي أو بدروم'],['noThird','بدون دور ثالث فأعلى من غير مصعد'],['lift','مصعد مؤكد'],['split','تكييف سبليت مؤكد'],['kitchen','مطبخ مستقل مؤكد'],['parking','موقف خاص مؤكد'],['outdoor','سطح أو بلكونة أو حوش'],['photos','ليها صور'],['strict','إخفاء الناقصة بياناتها']];
-export const DEF={districts:CORE,sources:Object.keys(SRC),maxPrice:40000,minPrice:0,beds:2,baths:0,maxAge:0,minArea:0,families:false,living:true,noGround:true,noThird:true,lift:false,split:false,kitchen:false,parking:false,outdoor:false,photos:false,strict:false,sort:'fit',pins:[{name:'وزارة الطاقة',lat:PIN_A[0],lng:PIN_A[1],maxKm:null,on:true},{name:'مدارس الألسن (العليا)',lat:PIN_B[0],lng:PIN_B[1],maxKm:null,on:true}]};
+export const DEF={districts:CORE,sources:Object.keys(SRC),maxPrice:40000,minPrice:0,beds:2,baths:0,maxAge:0,minArea:0,families:false,living:true,noGround:true,noThird:true,lift:false,split:false,kitchen:false,parking:false,outdoor:false,photos:false,strict:false,rated:false,minStars:0,seen:'',want:[],avoid:[],sort:'fit',pins:[{name:'وزارة الطاقة',lat:PIN_A[0],lng:PIN_A[1],maxKm:null,on:true},{name:'مدارس الألسن (العليا)',lat:PIN_B[0],lng:PIN_B[1],maxKm:null,on:true}]};
 export const PARTS=[['price','السعر',25],['prox','القرب',25],['lay','التقسيم',15],['floor','الدور',10],['out','السطح',8],['park','الموقف',7],['trust','الثقة',10]];
 export const cnt=(k,a,b,c)=>k==1?a:k==2?b:k>10?k+' '+a:k+' '+c;
 export const num=x=>Number(x).toLocaleString('en-US');
@@ -43,7 +43,7 @@ export function facts(l){const d=l.d,o=[],add=(k,t,st,v,q)=>o.push({k,t,st,v,q})
   add('ac','التكييف',d.ac==='window'?'bad':d.ac?'ok':'ask',d.ac?AC[d.ac]:'النوع غير مذكور','المكيفات سبليت ولا شباك؟ وهل هي راكبة؟');
   add('park','الموقف',{private:'ok',entry:'mid',none:'bad'}[d.parking]||'ask',d.parking?d.parkingText||'موجود':'غير مذكور','هل يوجد موقف للشقة؟');
   const pay=d.payments&&!/غير مذكور/.test(d.payments);add('pay','الدفع',pay?/^دفعة واحدة/.test(d.payments)?'mid':'ok':'ask',pay?d.payments:'غير مذكور','الدفع على كم دفعة؟');
-  const n=l.photos.length;add('pics','الصور',n>4?'ok':n?'mid':'ask',n?cnt(n,'صورة واحدة','صورتين','صور'):l.adPhotos?'لسه ما نزلتش':'الإعلان من غير صور','ممكن صور الشقة من جوه؟');
+  const n=l.adPhotos||0;add('pics','صور الإعلان',n>4?'ok':n?'mid':'ask',n===1?'صورة واحدة':n?cnt(n,'صورة','صورتين','صور'):'الإعلان من غير صور','ممكن صور الشقة من جوه؟');
   const e=d.licence?.exp,dead=e&&new Date(e)<new Date;add('lic','ترخيص الإعلان',dead?'bad':d.licence?.active?'ok':l.licence_no||e?'mid':'ask',dead?'منتهي':d.licence?.active?'نشط في موقع الهيئة':l.licence_no||e?`مسجل${d.licence?.via?' حسب '+d.licence.via:''}`:'رقمه مش عندنا','ممكن رقم ترخيص الإعلان؟');
   return o}
 export function questions(l){const f=facts(l),q=f.filter(x=>x.st==='ask'||(x.k==='floor'&&(x.v||'').includes('غير مذكور'))).map(x=>x.q),cov=/دور|مصعد|عوائل|صالة|موقف|مستقل|صور|مكيف|تكييف|الدفع|حمّام/;
@@ -52,7 +52,7 @@ export function questions(l){const f=facts(l),q=f.filter(x=>x.st==='ask'||(x.k==
 export function warnings(l,mk){const d=l.d,w=[],m=market(l,mk),e=d.licence?.exp,months=d.added?Math.round(Math.floor((Date.now()-new Date(d.added+'T00:00+03:00'))/864e5)/30):0;
   if(/عز/.test(d.category||''))w.push('مكتوب إنها للعزاب.');if(e&&new Date(e)<new Date)w.push('ترخيص الإعلان منتهي.');
   if(d.floorClass==='third')w.push('دور عالي من غير مصعد مؤكد.');if(d.floorClass==='ground')w.push('دور أرضي.');if(d.floorClass==='basement')w.push('بدروم.');if(d.living===0)w.push('من غير صالة.');
-  if(!l.photos.length)w.push(l.adPhotos?'الصور لسه ما نزلتش.':'الإعلان نفسه من غير صور.');else if(l.photos.length===1)w.push('صورة واحدة بس، وغالبًا مش كفاية تحكم.');
+  if(!l.adPhotos)w.push('الإعلان نفسه من غير صور.');else if(l.adPhotos===1)w.push('الإعلان فيه صورة واحدة بس، وغالبًا مش كفاية تحكم.');
   if(d.ac==='window')w.push('التكييف شباك.');if(m&&m.pct<=-35)w.push(`أرخص من متوسط الحي بـ${-m.pct}%. اسأل عن السبب قبل ما تتحرك.`);
   for(const x of d.flags||[])if(!/صورة واحدة|بدون صور|للعوائل/.test(x))w.push(x.replace(/\.?$/,'.'));
   if(d.area>250&&!l.mark?.fix?.area)w.push(`المساحة المكتوبة ${num(d.area)} متر غالبًا للأرض مش للشقة.`);if(d.years>10)w.push('العمارة أقدم من 10 سنين.');if(months>=4)w.push(`الإعلان منشور من ${cnt(months,'شهر','شهرين','شهور')}.`);return w}
@@ -63,12 +63,28 @@ export function pass(l,F,geo){const d=l.d,u=v=>v==null&&!F.strict;
   return(!F.districts.length||F.districts.includes(d.district)||!d.district)&&srcs(l).some(s=>F.sources.includes(s))&&(u(l.price)||(l.price<=F.maxPrice&&l.price>=F.minPrice))
   &&(u(d.beds)||d.beds>=F.beds)&&(!F.baths||u(d.baths)||d.baths>=F.baths)&&(!F.maxAge||u(d.years)||d.years<=F.maxAge)&&(!F.minArea||u(d.realArea)||d.realArea>=F.minArea)
   &&(!F.families||d.category==='عوائل')&&(!F.living||u(d.living)||d.living>0)&&(!F.noGround||!['ground','basement'].includes(d.floorClass))&&(!F.noThird||d.floorClass!=='third')&&(!F.strict||d.floorClass!=='unknown')
-  &&(!F.lift||d.floorClass==='lift')&&(!F.split||d.ac==='split'||d.ac==='central')&&(!F.kitchen||d.kitchenSeparate)&&(!F.outdoor||d.outdoor)&&(!F.parking||d.parking==='private')&&(!F.photos||l.photos.length>0)
+  &&(!F.lift||d.floorClass==='lift')&&(!F.split||d.ac==='split'||d.ac==='central')&&(!F.kitchen||d.kitchenSeparate)&&(!F.outdoor||d.outdoor)&&(!F.parking||d.parking==='private')&&(!F.photos||l.adPhotos>0)&&(!F.rated||l.op!=null)&&(!F.minStars||(l.mark.stars||0)>=F.minStars)&&(!F.want?.length||F.want.every(t=>l.mark.tags?.includes(t)))&&(!F.avoid?.length||!F.avoid.some(t=>l.mark.tags?.includes(t)))&&(!F.seen||{new:!l.seen,seen:!!l.seen,unopened:!l.opened,opened:!!l.opened}[F.seen])
   &&F.pins.every(p=>{if(!p.on||!p.maxKm)return true;const x=dist(l,p,geo);return x?x.km<=p.maxKm:!F.strict})}
 export function score(l,F,geo){const d=l.d,on=F.pins.filter(p=>p.on),k=on.map(p=>dist(l,p,geo)?.km).filter(x=>x!=null),M=F.maxPrice,r=+d.rating||0,p={},price=l.price==null?null:l.price+(d.fees||0);
   p.price=price==null?8:clamp(25-15*(price-.75*M)/(.25*M)+({both:4,water:1}[d.utilities]||0),25);p.prox=k.length?clamp(25*(1-(k.reduce((a,b)=>a+b)/k.length-.5)/7.5),25):on.length?8:null;
   p.lay=(d.beds==null?4:d.living===0?3:9)+(d.kitchenSeparate?2:0)+(d.baths>1?3:0)+(d.majlis||d.beds>2?1:0);p.floor={lift:10,first:10,second:5,third:2,ground:0,basement:0}[d.floorClass]??4;
-  p.out=d.outdoor?8:0;p.park={private:7,entry:4,none:0}[d.parking]??2;p.trust=clamp((d.licence?.active?5:l.licence_no||d.licence?.exp?3:0)+(r>=4?3:r>=3.5?2.5:r>=3?1.5:0)+(l.photos.length>=5?2:0)-(d.flags||[]).length,10);
+  p.out=d.outdoor?8:0;p.park={private:7,entry:4,none:0}[d.parking]??2;p.trust=clamp((d.licence?.active?5:l.licence_no||d.licence?.exp?3:0)+(r>=4?3:r>=3.5?2.5:r>=3?1.5:0)+(l.adPhotos>=5?2:0)-(d.flags||[]).length,10);
   const max=PARTS.reduce((a,x)=>a+(p[x[0]]==null?0:x[2]),0),base=Object.values(p).reduce((a,b)=>a+(b||0),0)/max*100,t=l.mark.tags||[];
   const mine=(l.mark.fav?5:0)+(l.mark.stars?(l.mark.stars-3)*4:0)+Math.min(8,2*t.filter(x=>PROS.includes(x)).length)-Math.min(20,4*t.filter(x=>CONS.includes(x)).length)-(d.ac==='window'&&!t.includes('تكييف شباك')?3:0);
   return{total:Math.round(clamp(base+mine,100)),base:Math.round(base),mine,parts:p}}
+
+// The person's own verdict from stars, good and bad points and the heart. null until there is something to go on.
+export function opinion(m){const t=m.tags||[],p=t.filter(x=>PROS.includes(x)).length,c=t.filter(x=>CONS.includes(x)).length;if(!m.stars&&!t.length&&!m.fav)return null;return Math.round(clamp(50+(m.stars?(m.stars-3)*13:0)+p*7-c*7+(m.fav?8:0)-(m.v===OUT?15:0),100))}
+
+// Reasons to like the flat, from confirmed facts only.
+export function strengths(l,mk,F,geo){const d=l.d,o=[],m=market(l,mk);if(m&&m.pct<=-5&&m.pct>-35)o.push(`أرخص من متوسط الحي بـ${-m.pct}%.`);
+  if(d.floorClass==='lift')o.push('فيها مصعد.');if(d.floorClass==='first')o.push('دور أول، من غير سلم كتير.');if(d.kitchenSeparate)o.push('مطبخ مستقل.');if(d.majlis)o.push('مجلس منفصل عن الصالة.');if(d.baths>1)o.push(cnt(d.baths,'حمّام','حمّامين','حمّامات')+'.');if(d.beds>2)o.push(cnt(d.beds,'غرفة','غرفتين','غرف')+' نوم.');
+  if(d.ac==='split')o.push('تكييف سبليت.');if(d.parking==='private')o.push('موقف خاص.');if(d.outdoor)o.push('فيها '+(typeof d.outdoor==='string'?d.outdoor:'مساحة خارجية')+'.');if(d.utilities==='both')o.push('الماء والكهرباء داخلين في الإيجار.');else if(d.utilities==='water')o.push('الماء داخل في الإيجار.');
+  if(d.years!=null&&d.years<=3)o.push('عمارة جديدة.');if(d.role==='owner')o.push('من المالك مباشرة.');for(const p of F.pins.filter(p=>p.on)){const x=dist(l,p,geo);if(x&&!x.area&&x.km<=3)o.push(`قريبة من ${p.name.replace(/\s*\(.*\)/,'')}، ${kmTxt(x).replace(/،.*/,'')}.`)}
+  return o}
+export function verdict(l,good,bad,ask){if(l.gone)return'مش متاحة دلوقتي.';if(bad.length>=3&&bad.length>good.length)return'عيوبها أكتر من مميزاتها. ما تستعجلش عليها.';if(ask.length>=6)return'بياناتها ناقصة كتير. اسأل المعلن قبل ما تحكم.';if(good.length>=4&&bad.length<=1)return'من الاختيارات القوية. تستاهل معاينة.';if(good.length>=bad.length)return'كويسة مبدئيًا، بس اتأكد من النقط الناقصة.';return'محتاجة تفكير، راجع نقط الضعف الأول.'}
+
+// Arabic-tolerant search over everything saved about a flat.
+export const norm=s=>String(s??'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/[^\u0600-\u06FFa-z0-9]+/g,' ').trim();
+export const index=l=>{const d=l.d,m=l.mark;return' '+norm(['#'+l.code,'كود '+l.code,l.id.replace(/\D/g,''),SRC[l.source],d.adTitle,d.title,d.district,d.street,l.price,d.broker,d.contact,d.phone,l.licence_no,l.fal_no,d.floorText,AC[d.ac],d.category,...(d.adv||[]),...(d.features||[]),...(d.notes||[]),...(d.flags||[]),m.note,m.adv_text,m.v,...(m.tags||[])].join(' '))};
+export function find(all,q){const n=norm(q);if(!n)return[];const w=n.split(' '),only=/^\d{1,3}$/.test(n)?+n:null;return all.map(l=>{let s=0;for(const x of w){const i=l.idx.indexOf(x);if(i<0)return null;s+=l.idx.includes(' '+x)?2:1}if(only===l.code)s+=50;if(norm(l.d.adTitle).includes(n))s+=6;return[l,s]}).filter(Boolean).sort((a,b)=>b[1]-a[1]||b[0].s.total-a[0].s.total).map(x=>x[0])}
