@@ -135,3 +135,5 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bot
 .dfb{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:12px 16px 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1.5px solid var(--sun)}.dfb>div{flex:1 1 200px}.dfb p{color:var(--mut);font-size:15px}.dfb .btn{flex:0 0 auto}.hubh{margin:18px 16px 8px;font-size:18px}.hubp{margin:-4px 16px 8px;font-size:15px}
 .jmp span{display:inline-flex;align-items:center;gap:6px}.jmp .j2,.end .jmp .j1{display:none}.end .jmp .j2{display:inline-flex}.end .abar .jmp,.end .said{background:var(--card);border-color:var(--pri);color:var(--pri)}
 #fbk h2{margin-bottom:14px}@media(max-width:820px){.sbox aside{padding-top:0}.scount{padding:0}.sbld{align-self:end}}
+/* room for the tails of Arabic letters in clipped lines */
+.bd h3{line-height:1.7;padding-bottom:3px}.bd .sub span{line-height:1.8;padding-bottom:3px}

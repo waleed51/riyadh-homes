@@ -1,4 +1,4 @@
-import{t,pl,num,val,en}from'./i18n.js?v=13';
+import{t,pl,num,val,en}from'./i18n.js?v=14';
 // Facts, distances, filters, warnings and score. No page code here, so it can be tested alone.
 export const NEW='لم أتواصل',OUT='مستبعدة',STATES=[NEW,'تواصلت','لا يرد','حددت معاينة','عاينتها','أتفاوض عليها',OUT];
 export const SRC={aqar:'عقار',bayut:'بيوت',wasalt:'وصلت'},CORE=['العليا','المربع','المعذر','الوزارات','السليمانية','الملز'];

@@ -1,7 +1,7 @@
-import*as X from'./logic.js?v=13';
-import{t,pl,num,sar,sep,and,day,when,ago,clock,val,en,lang}from'./i18n.js?v=13';
-import{V as VER,$,E,ic,LS,ses,IDB,call,say,toast,sheet,open,close,submit,still,block,bones,pager,opt,tick,sw,seg,look,setLook,vt,copy,street}from'./core.js?v=13';
-import*as SH from'./shell.js?v=13';
+import*as X from'./logic.js?v=14';
+import{t,pl,num,sar,sep,and,day,when,ago,clock,val,en,lang}from'./i18n.js?v=14';
+import{V as VER,$,E,ic,LS,ses,IDB,call,say,toast,sheet,open,close,submit,still,block,bones,pager,opt,tick,sw,seg,look,setLook,vt,copy,street}from'./core.js?v=14';
+import*as SH from'./shell.js?v=14';
 const{NEW,OUT,STATES,SRC,CORE,CONS,PROS,FLOOR,AC,TOG,DEF,PARTS,live}=X;
 const view=$('view'),WAIT='rh-queue',FIXED='2026-12-28T18:50',SIZE=12,ROWS=20;
 const base=()=>({...DEF,...(D||RAW)?.defaults});
@@ -287,14 +287,14 @@ function placeEdit(i){const p=F.pins[i]||{name:'',lat:null,lng:null};let at=p.la
   sheet.onsubmit=e=>{e.preventDefault();const n=$('gn').value.trim();if(!at||!(at[0]>24&&at[0]<25.6&&at[1]>46&&at[1]<47.6))return toast(t('حدد مكان جوه الرياض الأول.'));if(!n)return toast(t('اكتب اسم للمكان.'));if(F.pins[i])Object.assign(F.pins[i],{name:n,lat:at[0],lng:at[1]});else{if(F.pins.length>9)return toast(t('وصلت لـ10 أماكن. احذف واحد الأول.'));const on=F.pins.filter(x=>x.on);if(on.length>1)on[0].on=false;F.pins.push({name:n,lat:at[0],lng:at[1],maxKm:null,on:true})}changed();cur==='me/places'?(close(),placeList()):ACT.places();toast(t('المكان اتحفظ والمسافات اتحسبت.'))}}
 
 // First visit: a short tour of the real page. It can be skipped, and opened again from the menu.
-let touring=0;async function tour(again){if(touring||!D||(!again&&(D.me.tour||cur!==''||sheet.open)))return;touring=1;try{await(await import('./tour.js?v=13')).run({name:D.me.name||D.me.username,can})}finally{touring=0}if(D&&!D.me.tour){RAW.me.tour=D.me.tour=true;keep();call('profile',{tour:true},{quiet:1}).catch(()=>{})}if(D&&!D.me.setup)wizard()}
+let touring=0;async function tour(again){if(touring||!D||(!again&&(D.me.tour||cur!==''||sheet.open)))return;touring=1;try{await(await import('./tour.js?v=14')).run({name:D.me.name||D.me.username,can})}finally{touring=0}if(D&&!D.me.tour){RAW.me.tour=D.me.tour=true;keep();call('profile',{tour:true},{quiet:1}).catch(()=>{})}if(D&&!D.me.setup)wizard()}
 // The first search, one question at a time, with the number of matching flats counted as the person answers.
-let wizing=0;async function wizard(){if(wizing||!D)return;wizing=1;if(sheet.open)sheet.close();const first=D.me.setup!=='own';try{const r=await(await import('./setup.js?v=13')).run({F:first?{...structuredClone(base()),pins:F.pins}:structuredClone(F),name:D.me.name||D.me.username,first,can,GEO,market:D.market,count:f=>D.listings.filter(l=>live(l)&&X.pass(l,f,GEO)),brief,base:base()});if(!r||!D)return;
+let wizing=0;async function wizard(){if(wizing||!D)return;wizing=1;if(sheet.open)sheet.close();const first=D.me.setup!=='own';try{const r=await(await import('./setup.js?v=14')).run({F:first?{...structuredClone(base()),pins:F.pins}:structuredClone(F),name:D.me.name||D.me.username,first,can,GEO,market:D.market,count:f=>D.listings.filter(l=>live(l)&&X.pass(l,f,GEO)),brief,base:base()});if(!r||!D)return;
   const j=await call('setup',r.later?{later:1}:{filters:r.filters});D.searches=RAW.searches=j.searches;D.me.setup=RAW.me.setup=j.setup;keep();if(!r.later||first)useSearch();redo();pgs['']=1;pgs.home=1;if(cur==='me/search')ME.search($('mbb'));else if(cur!=='')go('#');route(1);reframe();
   if(r.later)toast(t('هنعرض لك شقق بفلتر افتراضي. غيّره وقت ما تحب من «حدد طلبك».'),'',null,6000);else{const n=results().length;toast(n?t('جاهزين: {0} على مزاجك.',flats(n)):t('سجّلنا طلبك. أول ما توصل شقة تناسبه هتلاقيها هنا.'),'',null,5000)}}catch(x){fail(x)}finally{wizing=0}}
 
 /* photos and covers the person adds: import only when needed */
-const caps=()=>import('./cover.js?v=13');
+const caps=()=>import('./cover.js?v=14');
 ACT.shoot=async id=>(await caps()).shoot(D.by[id],{link:adLink(D.by[id],t('افتح الإعلان في {0}',E(src(D.by[id].source))),'btn wide'),done:addPhotos});
 async function addPhotos(id,blobs,cover){const l=D.by[id];let n=0;for(const b of blobs){if(blobs.length>1)toast(t('بنرفع {0} من {1}…',++n,blobs.length));try{const j=await call(`photo?id=${encodeURIComponent(id)}${cover?'&cover=1':''}`,b);cover?l.mine.unshift(j.photo):l.mine.push(j.photo);l.mark.my_photos=j.my_photos;l.mark.updated_at??=new Date().toISOString()}catch(x){fail(x);return false}}shots(l);keep();if(sheet.open)sheet.close();route(cur==='list/nocover'?0:1);const more=cur==='list/nocover'&&inList('nocover')[0];toast(t(cover?'الغلاف اتحفظ.':'الصور اتحفظت مع الشقة.'),more?t('اللي بعدها'):'',()=>ACT.shoot(more.id));return true}
 async function photoOp(id,b){const l=D.by[id];try{const j=await call('mark',{id,...b}),u=Object.fromEntries(l.mine);l.mark=j.mark;l.mine=j.mark.my_photos.map(p=>[p,u[p]]);shots(l);prep(l);keep();route(1)}catch(x){fail(x);return false}}
