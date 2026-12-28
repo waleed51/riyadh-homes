@@ -1,6 +1,6 @@
 // A short tour of the real page: dims everything but one part, explains it, and moves on. Works with keys, touch and a mouse.
-import{t}from'./i18n.js?v=11';
-import{$,E,ic,still,street}from'./core.js?v=11';
+import{t}from'./i18n.js?v=12';
+import{$,E,ic,still,street}from'./core.js?v=12';
 const vis=s=>[...document.querySelectorAll(s)].find(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&getComputedStyle(e).visibility!=='hidden'});
 export function run({name,can}){const S=[
  {i:'spark',h:t('أهلًا يا {0}',name),p:t('في دقيقة واحدة هتعرف تلاقي شقتك من هنا. تقدر تتخطى الجولة وترجع لها من القائمة في أي وقت.'),big:1},
