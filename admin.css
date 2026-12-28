@@ -14,3 +14,4 @@
 @media(max-width:900px){.cols{grid-template-columns:1fr}.box,.lead{padding:16px}.t-out span{display:none}.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{display:grid;gap:8px;padding:14px}
  thead{display:none}tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line)}.box tr{padding-inline:0}td{display:grid;grid-template-columns:110px 1fr;gap:10px;border:0!important;padding:4px 0!important}td::before{content:attr(data-l);color:var(--mut);font-size:14px}.chart{gap:3px}}
 td .pl{justify-self:start}
+@media(min-width:600px) and (max-width:1279.98px){.kpis{grid-template-columns:repeat(2,1fr)}}

@@ -1,7 +1,7 @@
-import*as X from'./logic.js?v=10';
-import{t,pl,num,sar,sep,and,day,when,ago,clock,val,en,lang}from'./i18n.js?v=10';
-import{V as VER,$,E,ic,LS,ses,IDB,call,say,toast,sheet,open,close,submit,still,block,bones,pager,opt,tick,sw,seg,look,setLook,vt,copy,street}from'./core.js?v=10';
-import*as SH from'./shell.js?v=10';
+import*as X from'./logic.js?v=11';
+import{t,pl,num,sar,sep,and,day,when,ago,clock,val,en,lang}from'./i18n.js?v=11';
+import{V as VER,$,E,ic,LS,ses,IDB,call,say,toast,sheet,open,close,submit,still,block,bones,pager,opt,tick,sw,seg,look,setLook,vt,copy,street}from'./core.js?v=11';
+import*as SH from'./shell.js?v=11';
 const{NEW,OUT,STATES,SRC,CORE,CONS,PROS,FLOOR,AC,TOG,DEF,PARTS,live}=X;
 const view=$('view'),WAIT='rh-queue',FIXED='2026-12-28T18:50',SIZE=12,ROWS=20;
 let D=null,F=structuredClone(DEF),GEO={},poll=0,mapSet='fit',cmpSet='best',saveT=0,q='',tags=new Set,fresh=0,cur='',depth=0;const pos={},pgs={};
@@ -279,9 +279,9 @@ function placeEdit(i){const p=F.pins[i]||{name:'',lat:null,lng:null};let at=p.la
   sheet.onsubmit=e=>{e.preventDefault();const n=$('gn').value.trim();if(!at||!(at[0]>24&&at[0]<25.6&&at[1]>46&&at[1]<47.6))return toast(t('حدد مكان جوه الرياض الأول.'));if(!n)return toast(t('اكتب اسم للمكان.'));if(F.pins[i])Object.assign(F.pins[i],{name:n,lat:at[0],lng:at[1]});else{if(F.pins.length>9)return toast(t('وصلت لـ10 أماكن. احذف واحد الأول.'));const on=F.pins.filter(x=>x.on);if(on.length>1)on[0].on=false;F.pins.push({name:n,lat:at[0],lng:at[1],maxKm:null,on:true})}changed();cur==='me/places'?(close(),placeList()):ACT.places();toast(t('المكان اتحفظ والمسافات اتحسبت.'))}}
 
 // First visit: a short tour of the real page. It can be skipped, and opened again from the menu.
-let touring=0;async function tour(again){if(touring||!D||(!again&&(D.me.tour||cur!==''||sheet.open)))return;touring=1;try{await(await import('./tour.js?v=10')).run({name:D.me.name||D.me.username,can})}finally{touring=0}if(!D.me.tour){RAW.me.tour=D.me.tour=true;keep();call('profile',{tour:true},{quiet:1}).catch(()=>{})}}
+let touring=0;async function tour(again){if(touring||!D||(!again&&(D.me.tour||cur!==''||sheet.open)))return;touring=1;try{await(await import('./tour.js?v=11')).run({name:D.me.name||D.me.username,can})}finally{touring=0}if(!D.me.tour){RAW.me.tour=D.me.tour=true;keep();call('profile',{tour:true},{quiet:1}).catch(()=>{})}}
 /* photos and covers the person adds: import only when needed */
-const caps=()=>import('./cover.js?v=10');
+const caps=()=>import('./cover.js?v=11');
 ACT.shoot=async id=>(await caps()).shoot(D.by[id],{link:adLink(D.by[id],t('افتح الإعلان في {0}',E(src(D.by[id].source))),'btn wide'),done:addPhotos});
 async function addPhotos(id,blobs,cover){const l=D.by[id];let n=0;for(const b of blobs){if(blobs.length>1)toast(t('بنرفع {0} من {1}…',++n,blobs.length));try{const j=await call(`photo?id=${encodeURIComponent(id)}${cover?'&cover=1':''}`,b);cover?l.mine.unshift(j.photo):l.mine.push(j.photo);l.mark.my_photos=j.my_photos;l.mark.updated_at??=new Date().toISOString()}catch(x){fail(x);return false}}shots(l);keep();if(sheet.open)sheet.close();route(cur==='list/nocover'?0:1);const more=cur==='list/nocover'&&inList('nocover')[0];toast(t(cover?'الغلاف اتحفظ.':'الصور اتحفظت مع الشقة.'),more?t('اللي بعدها'):'',()=>ACT.shoot(more.id));return true}
 async function photoOp(id,b){const l=D.by[id];try{const j=await call('mark',{id,...b}),u=Object.fromEntries(l.mine);l.mark=j.mark;l.mine=j.mark.my_photos.map(p=>[p,u[p]]);shots(l);prep(l);keep();route(1)}catch(x){fail(x);return false}}
@@ -329,7 +329,7 @@ function job(){clearTimeout(poll);if(!D)return;const r=D.open,b=$('job'),on=busy
 
 const size=s=>new Promise(r=>{const i=new Image;i.onload=()=>r({src:s,width:i.naturalWidth,height:i.naturalHeight});i.crossOrigin='anonymous';i.onerror=()=>r({src:s,width:1080,height:810});i.src=s});
 async function gallery(l,index){const[{default:P},items]=await Promise.all([import('./vendor/photoswipe.js'),Promise.all(l.photos.map(size))]);new P({dataSource:items.map((x,i)=>({...x,alt:`${name(l)} ${i+1}`})),index,bgOpacity:.97,wheelToZoom:true,closeTitle:t('إغلاق'),zoomTitle:t('تكبير'),arrowPrevTitle:t('السابقة'),arrowNextTitle:t('التالية'),errorMsg:t('الصورة ما فتحتش'),secondaryZoomLevel:z=>Math.max(1,z.fill),maxZoomLevel:4}).init()}
-if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.onmessage=e=>{if(e.data?.go){go(e.data.go.slice(1));if(D)start()}}}
+if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.serviceWorker.onmessage=e=>{if(e.data?.go){go(e.data.go.slice(1));if(D)start()}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!D)return;returned();if(Date.now()-fresh>6e4&&calm())start()});
 for(const k of['rh-data'])LS.set(k);if(location.hash==='#shared'){LS.set('rh-share',1);history.replaceState(null,'','./')}
 SH.start({lang:()=>setMine({lang:en()?'ar':'en'}),theme:()=>setMine({theme:SH.dark()?'light':'dark'}),out:()=>ACT.leave()});

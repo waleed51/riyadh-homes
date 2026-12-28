@@ -1,6 +1,6 @@
 // The frame both portals share: a side menu in groups, a top bar, and the person's icon.
-import{t,en}from'./i18n.js?v=10';
-import{$,E,ic,LS,look}from'./core.js?v=10';
+import{t,en}from'./i18n.js?v=11';
+import{$,E,ic,LS,look}from'./core.js?v=11';
 export const FACES=['user','home','star','compass','ball','leaf','bolt','crown'],wide=()=>innerWidth>=1000,H=document.documentElement;
 export const face=(a,c='')=>{const[i,n]=(a||'user:0').split(':');return`<span class="face f${+n||0} ${c}" aria-hidden="true">${ic(FACES.includes(i)?i:'user')}</span>`};
 export const logo='<svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><path d="M112 420V214l92-58v264z" class="l1"/><path d="M196 420V96h204v324z" class="l2"/><rect x="232" y="136" width="52" height="56" rx="8" class="l3"/><rect x="232" y="224" width="52" height="56" rx="8" class="l3"/><rect x="312" y="224" width="52" height="56" rx="8" class="l3"/><rect x="312" y="136" width="52" height="56" rx="8" class="l4"/><path d="M262 420v-76a36 36 0 0 1 72 0v76z" class="l4"/><rect x="84" y="412" width="344" height="16" rx="8" class="l4"/></svg>';

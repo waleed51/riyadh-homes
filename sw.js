@@ -1,10 +1,10 @@
 // Keeps the page and photos on the phone so it opens at once, receives shared links and pictures, and shows notifications.
-const V='10',SHELL='shell-'+V,PH='photos',BASE=new URL('./',location).pathname;
+const V='11',SHELL='shell-'+V,PH='photos',BASE=new URL('./',location).pathname;
 const FILES=['./','app.css?v='+V,'main.js?v='+V,'core.js?v='+V,'shell.js?v='+V,'shell.css?v='+V,'tour.js?v='+V,'icon.svg','i18n.js?v='+V,'logic.js?v='+V,'en.js?v='+V,'cover.js?v='+V,'geo.json','app.webmanifest','icon-192.png','vendor/photoswipe.css','fonts/readex-pro-arabic-wght-normal.woff2','fonts/readex-pro-latin-wght-normal.woff2','vendor/leaflet.js','vendor/leaflet.css','vendor/photoswipe.js'];
-addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
+addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==SHELL&&x!==PH&&x!=='share').map(x=>caches.delete(x)))).then(()=>clients.claim())));
 async function photo(req){const c=await caches.open(PH),u=new URL(req.url),k=u.origin+u.pathname,h=await c.match(k);if(h)return h;const r=await fetch(req.url,{mode:'cors',credentials:'omit'});if(r.ok){await c.put(k,r.clone());const all=await c.keys();if(all.length>600)for(const x of all.slice(0,100))c.delete(x)}return r}
-async function page(e){const c=await caches.open(SHELL),h=await c.match('./'),n=fetch(e.request).then(r=>{if(r.ok)c.put('./',r.clone());return r});if(!h)return n;e.waitUntil(n.catch(()=>{}));return Promise.race([n.catch(()=>h),new Promise(r=>setTimeout(()=>r(h),700))])}
+async function page(e){const c=await caches.open(SHELL),h=await c.match('./'),n=fetch(e.request.url,{cache:'no-cache'}).then(r=>{if(r.ok)c.put('./',r.clone());return r});if(!h)return n;e.waitUntil(n.catch(()=>{}));return Promise.race([n.catch(()=>h),new Promise(r=>setTimeout(()=>r(h),700))])}
 async function share(e){const f=await e.request.formData(),c=await caches.open('share'),i=f.get('image');await c.put('meta',Response.json([f.get('title'),f.get('text'),f.get('url')].filter(Boolean).join(' ')));if(i&&i.size)await c.put('image',new Response(i,{headers:{'Content-Type':i.type}}));return Response.redirect('./#shared',303)}
 addEventListener('fetch',e=>{const u=new URL(e.request.url);
   if(e.request.method==='POST'&&u.origin===location.origin&&u.pathname===BASE+'share')return e.respondWith(share(e));
