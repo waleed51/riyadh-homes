@@ -1369,5 +1369,6 @@ export default {
 "ورّيني الشقق": "Show me the flats",
 "ليس الآن": "Not now",
 "إلغاء": "Cancel",
-"التالي": "Next"
+"التالي": "Next",
+"حصلت مشكلة في الصفحة واتسجّلت. جرّب تاني.": "Something broke on the page and was logged. Please try again."
 };

@@ -1,7 +1,7 @@
 // The first search, asked one thing at a time. The building's lit windows are the flats that still match.
-import{t,pl,num,val,en}from'./i18n.js?v=12';
-import{$,E,ic,still,tick,seg}from'./core.js?v=12';
-import{WHO,TOG,norm}from'./logic.js?v=12';
+import{t,pl,num,val,en}from'./i18n.js?v=13';
+import{$,E,ic,still,tick,seg}from'./core.js?v=13';
+import{WHO,TOG,norm}from'./logic.js?v=13';
 export const EASY=['living','noGround','noThird','photos'];
 const AREAS=[['c','وسط الرياض'],['n','الشمال'],['e','الشرق'],['w','الغرب'],['s','الجنوب']];
 // Rough side of the city, from the district's centre point.
