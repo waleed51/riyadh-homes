@@ -1,6 +1,6 @@
 // Arabic is written in the code and is its own key. English lives in en.js and is loaded only when it is used.
 export let lang='ar';let EN={},DEV;
-export async function setLang(l){if(l==='en'&&!Object.keys(EN).length)EN=(await import('./en.js?v=9')).default;lang=l==='en'?'en':'ar';const h=document.documentElement;h.lang=lang;h.dir=lang==='en'?'ltr':'rtl'}
+export async function setLang(l){if(l==='en'&&!Object.keys(EN).length)EN=(await import('./en.js?v=10')).default;lang=l==='en'?'en':'ar';const h=document.documentElement;h.lang=lang;h.dir=lang==='en'?'ltr':'rtl'}
 export const en=()=>lang==='en';
 export const t=(s,...a)=>{let x=s;if(en())x=EN[s]??s;return a.length?x.replace(/\{(\d)\}/g,(_,i)=>a[i]??''):x};
 // A value that came from an ad: translated when known, otherwise a fallback, otherwise left in the ad's own words.
