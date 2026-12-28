@@ -1,6 +1,6 @@
 // The admin area. It has its own page, menu and code, and never loads anyone's flats. The server checks every call again.
-import{t,pl,num,sep,day,when,en,lang}from'./i18n.js?v=8';
-import{$,E,ic,ses,call,say,toast,sheet,open,close,submit,still,block,bones,pager,opt,sw,tick,seg,setLook,look,vt,copy}from'./core.js?v=8';
+import{t,pl,num,sep,day,when,en,lang}from'./i18n.js?v=9';
+import{$,E,ic,ses,call,say,toast,sheet,open,close,submit,still,block,bones,pager,opt,sw,tick,seg,setLook,look,vt,copy}from'./core.js?v=9';
 const view=$('view'),side=$('side');let me=null;const N=x=>en()?x?.name_en:x?.name_ar;
 const MENU=[['','نظرة عامة','grid'],['users','المستخدمين','users'],['roles','الباقات','key'],['features','المميزات','spark'],['search','البحث والمصادر','sliders'],['logs','السجلات','log']];
 const fail=x=>x.code==='auth'||x.code==='must'||(x.code==='perm'&&!me)?location.replace('./'):toast(say(x));

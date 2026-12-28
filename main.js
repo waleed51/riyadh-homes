@@ -1,6 +1,6 @@
-import*as X from'./logic.js?v=8';
-import{t,pl,num,sar,sep,and,day,when,ago,clock,val,en,lang}from'./i18n.js?v=8';
-import{V as VER,$,E,ic,LS,ses,IDB,call,say,toast,sheet,open,close,submit,still,block,bones,pager,opt,tick,sw,seg,look,setLook,vt,copy,street}from'./core.js?v=8';
+import*as X from'./logic.js?v=9';
+import{t,pl,num,sar,sep,and,day,when,ago,clock,val,en,lang}from'./i18n.js?v=9';
+import{V as VER,$,E,ic,LS,ses,IDB,call,say,toast,sheet,open,close,submit,still,block,bones,pager,opt,tick,sw,seg,look,setLook,vt,copy,street}from'./core.js?v=9';
 const{NEW,OUT,STATES,SRC,CORE,CONS,PROS,FLOOR,AC,TOG,DEF,PARTS,live}=X;
 const view=$('view'),WAIT='rh-queue',FIXED='2026-12-28T18:50',SIZE=12,ROWS=20;
 let D=null,F=structuredClone(DEF),GEO={},poll=0,mapSet='fit',cmpSet='best',saveT=0,q='',tags=new Set,fresh=0,cur='',depth=0;const pos={},pgs={};
@@ -255,7 +255,7 @@ function placeEdit(i){const p=F.pins[i]||{name:'',lat:null,lng:null};let at=p.la
   sheet.onsubmit=e=>{e.preventDefault();const n=$('gn').value.trim();if(!at||!(at[0]>24&&at[0]<25.6&&at[1]>46&&at[1]<47.6))return toast(t('حدد مكان جوه الرياض الأول.'));if(!n)return toast(t('اكتب اسم للمكان.'));if(F.pins[i])Object.assign(F.pins[i],{name:n,lat:at[0],lng:at[1]});else{if(F.pins.length>9)return toast(t('وصلت لـ10 أماكن. احذف واحد الأول.'));const on=F.pins.filter(x=>x.on);if(on.length>1)on[0].on=false;F.pins.push({name:n,lat:at[0],lng:at[1],maxKm:null,on:true})}changed();cur==='me/places'?(close(),placeList()):ACT.places();toast(t('المكان اتحفظ والمسافات اتحسبت.'))}}
 
 /* photos and covers the person adds: import only when needed */
-const caps=()=>import('./cover.js?v=8');
+const caps=()=>import('./cover.js?v=9');
 ACT.shoot=async id=>(await caps()).shoot(D.by[id],{link:adLink(D.by[id],t('افتح الإعلان في {0}',E(src(D.by[id].source))),'btn wide'),done:addPhotos});
 async function addPhotos(id,blobs,cover){const l=D.by[id];let n=0;for(const b of blobs){if(blobs.length>1)toast(t('بنرفع {0} من {1}…',++n,blobs.length));try{const j=await call(`photo?id=${encodeURIComponent(id)}${cover?'&cover=1':''}`,b);cover?l.mine.unshift(j.photo):l.mine.push(j.photo);l.mark.my_photos=j.my_photos;l.mark.updated_at??=new Date().toISOString()}catch(x){fail(x);return false}}shots(l);keep();if(sheet.open)sheet.close();route(cur==='list/nocover'?0:1);const more=cur==='list/nocover'&&inList('nocover')[0];toast(t(cover?'الغلاف اتحفظ.':'الصور اتحفظت مع الشقة.'),more?t('اللي بعدها'):'',()=>ACT.shoot(more.id));return true}
 async function photoOp(id,b){const l=D.by[id];try{const j=await call('mark',{id,...b}),u=Object.fromEntries(l.mine);l.mark=j.mark;l.mine=j.mark.my_photos.map(p=>[p,u[p]]);shots(l);prep(l);keep();route(1)}catch(x){fail(x);return false}}
@@ -305,4 +305,4 @@ async function gallery(l,index){const[{default:P},items]=await Promise.all([impo
 if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.onmessage=e=>{if(e.data?.go){go(e.data.go.slice(1));if(D)start()}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!D)return;returned();if(Date.now()-fresh>6e4&&calm())start()});
 for(const k of['rh-data'])LS.set(k);if(location.hash==='#shared'){LS.set('rh-share',1);history.replaceState(null,'','./')}
-await setLook({});stat();start(1);
+await setLook({});stat();$('wait').innerHTML=block(t('بنجهّز شقتك الجاية…'));start(1);

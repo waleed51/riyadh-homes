@@ -1,5 +1,5 @@
 // Keeps the page and photos on the phone so it opens at once, receives shared links and pictures, and shows notifications.
-const V='8',SHELL='shell-'+V,PH='photos',BASE=new URL('./',location).pathname;
+const V='9',SHELL='shell-'+V,PH='photos',BASE=new URL('./',location).pathname;
 const FILES=['./','app.css?v='+V,'main.js?v='+V,'core.js?v='+V,'i18n.js?v='+V,'logic.js?v='+V,'en.js?v='+V,'cover.js?v='+V,'geo.json','app.webmanifest','icon-192.png','vendor/photoswipe.css','fonts/readex-pro-arabic-wght-normal.woff2','fonts/readex-pro-latin-wght-normal.woff2','vendor/leaflet.js','vendor/leaflet.css','vendor/photoswipe.js'];
 addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==SHELL&&x!==PH&&x!=='share').map(x=>caches.delete(x)))).then(()=>clients.claim())));

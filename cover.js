@@ -1,6 +1,6 @@
 // Turns a screenshot the person took into the flat's cover: finds the photo inside it, lets them adjust, then saves.
-import{t}from'./i18n.js?v=8';
-import{$,E,ic,sheet,open,submit,toast}from'./core.js?v=8';
+import{t}from'./i18n.js?v=9';
+import{$,E,ic,sheet,open,submit,toast}from'./core.js?v=9';
 export function shoot(l,o){open(t('غلاف الشقة #{0}',l.code),`<ol class="steps"><li><p>${t('افتح الإعلان وخد سكرين شوت للصورة الأولى.')}</p>${o.link}</li><li><p>${t('ارجع هنا والصقها.')}</p><button type="button" class="btn sun wide" id="ps">${ic('paste')}${t('الصق السكرين شوت')}</button><label class="btn wide filein">${ic('cam')}${t('أو اختارها من الصور')}<input type="file" id="fl" accept="image/*" multiple></label></li></ol><p class="mut sm">${t('الموقع بيقص الصورة من السكرين شوت لوحده. لو اخترت كذا صورة هتتحفظ كلها.')}</p>`);sheet.dataset.shoot=l.id;
   $('ps').onclick=async()=>{try{for(const i of await navigator.clipboard.read()){const k=i.types.find(x=>x.startsWith('image/'));if(k)return got(l,[await i.getType(k)],o.done)}toast(t('مفيش صورة منسوخة. من السكرين شوت اختار «نسخ» وارجع.'))}catch{toast(t('المتصفح منع اللصق. اختارها من الصور.'))}};
   $('fl').onchange=e=>e.target.files.length&&got(l,[...e.target.files],o.done)}
